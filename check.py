@@ -138,7 +138,9 @@ def check_hdr():
         print(f"{os.path.basename(avif):48s} {'ok' if good else 'MISSING HDR SIGNALLING'}")
     for jxl in sorted(glob.glob(os.path.join(BUILD, "hdr", "*.jxl"))):
         info = subprocess.run(["jxlinfo", jxl], capture_output=True, text=True).stdout
-        good = "PQ transfer function" in info
+        # jxlinfo says "PQ transfer function" up to libjxl 0.11, then
+        # "Transfer function: PQ"
+        good = "PQ transfer function" in info or "Transfer function: PQ" in info
         ok &= good
         print(f"{os.path.basename(jxl):48s} {'ok' if good else 'NOT PQ'}")
     for meta in sorted(glob.glob(os.path.join(BUILD, "hdr", "*-hdr.json"))):
