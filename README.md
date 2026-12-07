@@ -81,6 +81,8 @@ The SVGs land in `build/distributary-theme/wallpaper/contents/images/`
 - **Checks:** `make check`, after
   `sudo apt install python3-pyqt6.qtsvg resvg inkscape`, renders the SVGs in
   four renderers and checks the HDR signalling.
+- **The showcase page and the palette editor:** see [Website](#website) for
+  what they need on top of this.
 
 The full theme lands in `build/distributary-theme/` (or
 `build/schemes/KEY/distributary-theme/`), laid out like
@@ -232,9 +234,16 @@ in Forest, the first colour in the bar, as proposed; the bar's last tile opens
 the palette editor. The download picker comes right after the introduction.
 
 The page and the editor are kept here as source; their pictures, videos and
-data are generated, so build them before opening the page:
+data are generated, so build them before opening the page. On top of the
+theme's packages, that needs the HDR tools (optional for the theme, but the
+page shows the HDR picture and measures it), ffmpeg, matplotlib for the HDR
+luminance map, and the fonts of the desktop mock-ups. Those two fonts are in
+Debian 14 "forky" and unstable, not in Debian 13, so the page builds on 14;
+the theme itself builds on 13 too.
 
 ```sh
+sudo apt install libavif-bin libjxl-tools python3-openimageio ffmpeg \
+    python3-matplotlib fonts-adwaita-sans fonts-font-awesome-legacy
 ./build.py all video website editor   # Forest as proposed: the page's own pictures
 for k in forest violet midnight red teal glacier lineage silt; do   # with the accent on the fork
     ./build.py --scheme $k all video website downloads
