@@ -199,6 +199,12 @@ def check_videos():
 
 
 def main():
+    import gi
+    try:                    # the cairo bridge librsvg draws through (see render.py)
+        gi.require_foreign("cairo")
+    except ImportError:
+        sys.exit("python3-gi-cairo is missing: librsvg cannot draw on a cairo surface without it.\n"
+                 "Install it with: sudo apt install python3-gi-cairo")
     svgs = sorted(glob.glob(os.path.join(THEME, "*", "contents", "images", "1920x1080.svg")) +
                   glob.glob(os.path.join(THEME, "*", "contents", "images", "1080x2160.svg")) +
                   glob.glob(os.path.join(THEME, "login", "*.svg")) +

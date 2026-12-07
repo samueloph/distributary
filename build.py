@@ -1290,6 +1290,8 @@ def main():
         DRAFT = True
         RASTER_SIZES = [s for s in RASTER_SIZES if max(s) <= 3840]
         HDR_SIZES = [s for s in HDR_SIZES if max(s) <= 3840]
+    if set(targets) - {"svg"}:         # everything but writing SVGs draws them with librsvg
+        render.require_cairo_bridge()
     for t in targets:
         TARGETS[t]()
 

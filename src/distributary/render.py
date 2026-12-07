@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later OR CC-BY-SA-4.0
 """Compositing: float base (numpy) + vector overlay (librsvg) -> SDR, HDR."""
 
+import sys
+
 import cairo
 import gi
 import numpy as np
@@ -11,6 +13,17 @@ from gi.repository import Rsvg  # noqa: E402
 
 from . import scene, svgout  # noqa: E402
 from .raster import linear_to_srgb, srgb_to_linear, tonemap_sdr  # noqa: E402
+
+
+def require_cairo_bridge():
+    """librsvg draws on a pycairo context through PyGObject's cairo bridge,
+    which Debian packages on its own (python3-gi-cairo): without it every
+    render_document fails with "KeyError: could not find foreign type Context"."""
+    try:
+        gi.require_foreign("cairo")
+    except ImportError:
+        sys.exit("python3-gi-cairo is missing: librsvg cannot draw on a cairo surface without it.\n"
+                 "Install it with: sudo apt install python3-gi-cairo")
 
 
 def draw_svg_over(rgb, svg_text):

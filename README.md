@@ -44,7 +44,8 @@ Start small, with one colour and just the wallpaper:
 
 ```sh
 sudo apt install python3-numpy python3-scipy python3-cairo python3-gi \
-    gir1.2-rsvg-2.0 python3-pil python3-contourpy python3-fonttools fonts-lato
+    python3-gi-cairo gir1.2-rsvg-2.0 python3-pil python3-contourpy \
+    python3-fonttools fonts-lato
 
 git clone https://salsa.debian.org/samueloph/distributary.git
 # or: git clone https://github.com/samueloph/distributary.git

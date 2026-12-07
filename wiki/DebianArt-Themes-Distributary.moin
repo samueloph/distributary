@@ -127,4 +127,4 @@ Formats:
 
 == Source data ==
 
-https://salsa.debian.org/samueloph/distributary and https://github.com/samueloph/distributary (also [[attachment:distributary-src.tar.xz|as a tarball]]): the Python generator; run `make` to rebuild the theme and `make video` for the videos. Build dependencies are all in Debian (python3-numpy, python3-scipy, python3-cairo, python3-gi, gir1.2-rsvg-2.0, python3-pil, python3-contourpy, python3-fonttools, fonts-lato; libavif-bin, libjxl-tools and python3-openimageio for the HDR encodes; ffmpeg for the videos).
+https://salsa.debian.org/samueloph/distributary and https://github.com/samueloph/distributary (also [[attachment:distributary-src.tar.xz|as a tarball]]): the Python generator; run `make` to rebuild the theme and `make video` for the videos. Build dependencies are all in Debian (python3-numpy, python3-scipy, python3-cairo, python3-gi, python3-gi-cairo, gir1.2-rsvg-2.0, python3-pil, python3-contourpy, python3-fonttools, fonts-lato; libavif-bin, libjxl-tools and python3-openimageio for the HDR encodes; ffmpeg for the videos).
